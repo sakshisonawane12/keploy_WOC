@@ -80,6 +80,7 @@ export default function Footer() {
                 <span className="sr-only">Twitter</span>
                 <svg
                   className="w-4 h-4 fill-current"
+                  aria-hidden="true"
                   viewBox="0 0 20 20"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -98,6 +99,7 @@ export default function Footer() {
                 <span className="sr-only">GitHub</span>
                 <svg
                   className="w-4 h-4 fill-current"
+                    aria-hidden="true"
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -113,6 +115,7 @@ export default function Footer() {
                 <span className="sr-only">LinkedIn</span>
                 <svg
                   className="w-4 h-4 fill-current"
+                    aria-hidden="true"
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -128,6 +131,7 @@ export default function Footer() {
                 <span className="sr-only">YouTube</span>
                 <svg
                   className="w-4 h-4 fill-current"
+                    aria-hidden="true"
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -163,6 +167,8 @@ export default function Footer() {
                       <Link
                         className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
                         target="_blank"
+                        rel="noopener noreferrer"
+                        
                         href={link.url}
                       >
                         {link.text}
@@ -174,18 +180,20 @@ export default function Footer() {
             ))}
           </div>
           <div className="w-52 max-lg:mt-10 mt-4 max-lg:ml-10 shrink-0">
-            <h6 className="text-primary-300 font-medium mb-2">
+            <h3 className="text-primary-300 font-medium mb-2">
               Find us on CNCF Landscape
-            </h6>
+            </h3>
             <Link
               href="https://landscape.cncf.io/?item=app-definition-and-development--continuous-integration-delivery--keploy"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <Image
                 width={200}
                 height={100}
                 src={CNCF}
                 alt="CNCF Landscape"
+                 loading="lazy"
                 className="w-52"
               />
             </Link>
