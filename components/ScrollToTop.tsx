@@ -10,8 +10,10 @@ const ScrollToTop = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   // Throttle function to limit scroll event frequency
-  const throttle = useCallback((func: Function, delay: number) => {
-    let timeoutId: NodeJS.Timeout | null = null;
+ const throttle = useCallback(
+  <T extends (...args: any[]) => void>(func: T, delay: number) => {
+  let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
     let lastExecTime = 0;
 
     return (...args: any[]) => {
@@ -43,7 +45,8 @@ const ScrollToTop = () => {
       const scrollTop = window.pageYOffset;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
+      const scrollPercent =
+  docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       setScrollProgress(scrollPercent);
     };
 
@@ -71,7 +74,8 @@ const ScrollToTop = () => {
     circumference - (scrollProgress / 100) * circumference;
 
   return (
-    <button
+   <button
+  type="button"
       className={`fixed right-5 bottom-5 w-12 h-12 rounded-full cursor-pointer z-50 flex items-center justify-center transition-all duration-500 ease-out ${
         isVisible
           ? "opacity-100 scale-100 visible"
